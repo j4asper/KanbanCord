@@ -61,6 +61,7 @@ These variables are Environment variables
 | `UptimeMonitor__Enabled`      | Whether to enable the uptime monitor, made for uptime kuma, but may work for other services. | No       | `false`       |
 | `UptimeMonitor__PushUrl`      | The Url to make a request to for the uptime monitor.                                         | No       | None          |
 | `UptimeMonitor__PushInterval` | A TimeSpan interval for making requests to the uptime monitor push url.                      | No       | 1 Minute      |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | OpenTelemetry exporter endpoint.                    | No       | None      |
 
 > `KanbanCord__SupportInvite` was previously called `Discord__SupportInvite`. If you set the old name, rename it.
 
