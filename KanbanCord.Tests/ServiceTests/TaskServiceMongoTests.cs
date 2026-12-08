@@ -1,9 +1,9 @@
+using EphemeralMongo;
 using KanbanCord.Core.Exceptions;
 using KanbanCord.Core.Models;
 using KanbanCord.Core.Repositories;
 using KanbanCord.Core.Services;
 using KanbanCord.Tests.Factories;
-using Mongo2Go;
 using MongoDB.Driver;
 
 namespace KanbanCord.Tests.ServiceTests;
@@ -12,13 +12,13 @@ public class TaskServiceMongoTests : IDisposable
 {
     private const ulong GuildId = TaskItemFactory.DefaultGuildId;
 
-    private readonly MongoDbRunner _runner;
+    private readonly IMongoRunner _runner;
     private readonly TaskService _service;
     private readonly BoardService _boardService;
 
     public TaskServiceMongoTests()
     {
-        _runner = MongoDbRunner.Start();
+        _runner = MongoRunner.Run();
 
         var database = new MongoClient(_runner.ConnectionString).GetDatabase("KanbanCord");
         var repository = new TaskItemRepository(database);

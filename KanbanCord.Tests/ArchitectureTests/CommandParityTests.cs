@@ -5,7 +5,7 @@ namespace KanbanCord.Tests.ArchitectureTests;
 
 public class CommandParityTests
 {
-    private static readonly Assembly Assembly = typeof(KanbanCord.DiscordApplication.Extensions.ServiceCollectionExtensions).Assembly;
+    private static readonly Assembly Assembly = typeof(DiscordApplication.Extensions.ServiceCollectionExtensions).Assembly;
 
     private static IEnumerable<(string Name, string Description)> RegisteredCommands()
     {
@@ -43,10 +43,10 @@ public class CommandParityTests
         ];
 
         // Act
-        var actual = RegisteredCommands().Select(c => c.Name).OrderBy(x => x).ToList();
+        var actual = RegisteredCommands().Select(c => c.Name).OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
 
         // Assert
-        Assert.Equal(expected.OrderBy(x => x), actual);
+        Assert.Equal(expected.OrderBy(x => x, StringComparer.OrdinalIgnoreCase), actual);
     }
 
     [Fact]

@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  test_project:
-    name: Build Project
-    uses: j4asper/KanbanCord/.github/workflows/unit-tests.yml@main
+  build_and_test_project:
+    name: Build and Test Project
+    uses: j4asper/KanbanCord/.github/workflows/build-solution.yml@main
 
   build_and_publish_bot_docker_image:
     name: Build and Publish Bot Docker Image
     runs-on: ubuntu-latest
-    needs: test_project
+    needs: build_and_test_project
     env:
       IMAGE_NAME_DOCKERHUB: ${{ secrets.DOCKER_USERNAME }}/kanbancord
       IMAGE_NAME_GHCR: ghcr.io/${{ github.repository_owner }}/kanbancord
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Log in to Docker Hub
-        uses: docker/login-action@f4ef78c080cd8ba55a85445d5b36e214a81df20a
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
