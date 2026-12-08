@@ -17,7 +17,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Workflows", "Workflows", "{
 	ProjectSection(SolutionItems) = preProject
 		.github\workflows\build-and-publish-docker-image.yml = .github\workflows\build-and-publish-docker-image.yml
 		.github\workflows\build-solution.yml = .github\workflows\build-solution.yml
-		.github\workflows\unit-tests.yml = .github\workflows\unit-tests.yml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KanbanCord.DiscordApplication", "KanbanCord.DiscordApplication\KanbanCord.DiscordApplication.csproj", "{D7E2589D-741B-44DD-9191-24863FD5CBA7}"

@@ -1,7 +1,7 @@
+using EphemeralMongo;
 using KanbanCord.Core.Models;
 using KanbanCord.Core.Repositories;
 using KanbanCord.Tests.Factories;
-using Mongo2Go;
 using MongoDB.Driver;
 using MongoDB.Bson;
 
@@ -9,13 +9,13 @@ namespace KanbanCord.Tests.RepositoryTests
 {
     public class TaskItemRepositoryTests : IDisposable
     {
-        private readonly MongoDbRunner _runner;
+        private readonly IMongoRunner _runner;
         private readonly IMongoDatabase _database;
         private readonly TaskItemRepository _repository;
 
         public TaskItemRepositoryTests()
         {
-            _runner = MongoDbRunner.Start();
+            _runner = MongoRunner.Run();
 
             _database = new MongoClient(_runner.ConnectionString)
                 .GetDatabase("KanbanCord");
