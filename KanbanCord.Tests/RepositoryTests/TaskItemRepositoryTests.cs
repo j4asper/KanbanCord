@@ -10,17 +10,16 @@ namespace KanbanCord.Tests.RepositoryTests;
 public class TaskItemRepositoryTests : IDisposable
 {
     private readonly IMongoRunner _runner;
-    private readonly IMongoDatabase _database;
     private readonly TaskItemRepository _repository;
 
     public TaskItemRepositoryTests()
     {
         _runner = MongoRunner.Run();
 
-        _database = new MongoClient(_runner.ConnectionString)
+        var database = new MongoClient(_runner.ConnectionString)
             .GetDatabase("KanbanCord");
 
-        _repository = new TaskItemRepository(_database);
+        _repository = new TaskItemRepository(database);
     }
 
     [Fact]
